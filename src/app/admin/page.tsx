@@ -65,7 +65,7 @@ export default function AdminPage() {
       setStats({
         totalUsers: usersRes.data?.length || 0,
         totalRequests: requestsRes.data?.length || 0,
-        activeEmergencies: requestsRes.data?.filter(r => r.urgency_level === 'Critical' || r.urgency_level === 'Urgent').length || 0,
+        activeEmergencies: requestsRes.data?.filter((r: any) => r.urgency_level === 'Critical' || r.urgency_level === 'Urgent').length || 0,
       })
     } catch (error: any) {
       toast.error(error.message || "Failed to fetch admin data")
